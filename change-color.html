@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Heading color</title>
+        <script>
+
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll("button").forEach( function(button) {
+                    button.onclick = function(){
+                        document.querySelector("#text-heading").style.color = button.dataset.color;
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <h1 id="text-heading">Text</h1>
+        <button data-color="red">Red</button>
+        <button data-color="green">Green</button>
+        <button data-color="blue">Blue</button>
+        <button data-color="yellow">Yellow</button>
+        <button data-color="brown">Brown</button>
+        <button data-color="pink">Pink</button>
+
+    </body>
+</html>

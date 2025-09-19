@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Basic Functions</title>
+        <script>
+
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelector("form").onsubmit = function(){
+                    name = document.querySelector("form").value
+                    alert(`Hello ${name}`)
+
+                }
+            })
+
+
+
+        </script>
+    </head>
+    <body>
+        <form>
+            <input autofocus type="text">
+            <input type="submit">
+        </form>
+    </body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Counter interval</title>
+        <script>
+            if(!localStorage.getItem("counter")){
+                localStorage.setItem("counter", "0");
+            }
+            
+            document.addEventListener("DOMContentLoaded", () =>{
+                let intervalId = null;
+                let buttonCount = document.querySelector("#button-counter");
+                let buttonClear = document.querySelector("#button-clear");
+                document.querySelector("h1").innerHTML = localStorage.getItem("counter");
+                
+                //Cria o interval
+                buttonCount.onclick = () =>{
+                    if(intervalId === null){
+                        intervalId = setInterval(counterInterval, 1000);
+                        buttonCount.textContent = "Stop";
+                    }else{
+                        clearInterval(intervalId);
+                        intervalId = null;
+                        buttonCount.textContent = "Count";
+                    }
+                    
+                }
+
+                //Function limpa o counter
+                buttonClear.onclick = () => {
+                    localStorage.setItem("counter", "0")
+                    document.querySelector("h1").innerHTML = localStorage.getItem("counter")
+                }
+
+                //Function incrementa o counter
+                function counterInterval(){
+                    let counter = localStorage.getItem("counter")
+                    counter++;
+                    document.querySelector("h1").innerHTML = counter;
+                    localStorage.setItem("counter", counter);
+                }
+            })
+        </script>
+    </head>
+    <body>
+        <h1 id="counter">0</h1>
+        <button id="button-counter">Count</button>
+        <button id="button-clear">Clear Counter</button>
+    </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Tasks</title>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelector("#task").onsubmit = () => {
+                    task = document.querySelector("input").value
+
+                    li = document.createElement("li")
+                    li.innerHTML = task
+                    document.querySelector("#tasks").append(li)
+                    
+                    //stop form
+                    return false
+                }
+
+            })
+
+        </script>
+    </head>
+    <body>
+
+        <h1>Tasks</h1>
+        <ul id="tasks">
+        </ul>
+
+        <form id="task">
+            <input type="text">
+            <input type="submit">
+        </form>
+    </body>
+</html>
